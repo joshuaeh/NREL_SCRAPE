@@ -2,7 +2,7 @@
 import datetime
 import hashlib
 import os
-import pytz
+from zoneinfo import ZoneInfo  #replace pytz
 import requests
 import time
 
@@ -20,7 +20,6 @@ def wait_until_next_minute(seconds=0):
 def get_and_save_image(out_dir):
     previous_hash = None
     
-
     while True:
         try:
             response = requests.get(image_url, timeout=10)
@@ -28,7 +27,7 @@ def get_and_save_image(out_dir):
 
             if current_hash != no_picture_md5_hash:
                 # timestamp for file
-                current_time_mst = datetime.datetime.now(pytz.timezone('US/Mountain'))
+                current_time_mst = datetime.datetime.now(ZoneInfo("America/Denver"))  # <- zoneinfo
                 current_time_mst = current_time_mst - datetime.timedelta(minutes=1)
                 current_time_mst = current_time_mst.replace(second=33, microsecond=0)
                 
